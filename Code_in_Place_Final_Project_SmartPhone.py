@@ -1,5 +1,3 @@
-import os
-
 #============== music code blocks ============================
 playlist = {
 }
@@ -59,13 +57,6 @@ def music():
             print(" \ninvalid input. choose from the tab options ")
 
 #================= Notes Code Blocks ====================
-def del_note():
-    del_confirm = input("\ndelete note? (yes/no) ")
-    if del_confirm == "yes":
-        os.remove("notes_canvas.txt")
-    else:
-        print(" \noperation interrupted. ")
-
 def view_note():
     try:
         with open("notes_canvas.txt", "r") as file:
@@ -89,7 +80,7 @@ def notes():
     notes_cond = True
     while notes_cond:
         print("\n>>>>>>>>> Notes App Menu Screen <<<<<<<<<<<<<")
-        notes_options = ["append_note", "view_note", "delete_note", "exit_note" ]
+        notes_options = ["append_note", "view_note", "exit_note" ]
         for n in range(len(notes_options)):
             print(notes_options[n])
         notes_choice = input("Choose from notes tab: ")
@@ -97,8 +88,6 @@ def notes():
             append_note()
         elif notes_choice == "view_note":
             view_note()
-        elif notes_choice == "delete_note":
-            del_note()
         elif notes_choice == "exit_note":
             notes_confirm = input("\nExit notes app? (yes/no) ").lower()
             if notes_confirm == "yes":
